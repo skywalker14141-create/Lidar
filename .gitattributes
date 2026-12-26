@@ -1,0 +1,5 @@
+# Les .bat ne fonctionnent qu’avec des fins de ligne Windows
+*.bat text eol=crlf
+LISEZMOI.txt text eol=crlf
+*.py text eol=lf
+*.png binary

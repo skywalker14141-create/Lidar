@@ -1,0 +1,71 @@
+﻿LidarSurf 2 - LiDAR HD de l'IGN : choisir les dalles sur une carte, les voir en 3D
+===================================================================================
+
+INSTALLER (une seule fois)
+  1. Décompressez le dossier où vous voulez. Il faut Python 3.9 ou plus récent
+     (www.python.org, en cochant « Add python.exe to PATH »).
+  2. Double-cliquez sur installer_windows.bat.
+     Il installe ce qui manque, y compris CUDA si le PC a une carte NVIDIA, et
+     termine par un diagnostic. La dernière ligne doit être « Calcul : CUDA (...) »
+     ou « Calcul : processeur - ... » suivie de la raison.
+
+UTILISER
+  Double-cliquez sur lancer.bat : la carte OpenStreetMap s'ouvre.
+  1. Tapez un lieu (sommet, lieu-dit, commune, adresse) ou des coordonnées GPS,
+     ou promenez-vous simplement sur la carte à la souris et à la molette.
+     Si plusieurs lieux portent ce nom, ils sont listés : cliquez le bon.
+  2. Les carrés bleus sont les dalles disponibles, les verts celles déjà sur ce PC.
+     Cliquez pour choisir (orange), recliquez pour enlever.
+  3. « Télécharger et voir en 3D ». Un téléchargement interrompu reprend où il
+     s'était arrêté. La carte reste ouverte pour ouvrir d'autres dalles.
+
+  On peut aussi déposer des fichiers .laz sur lancer.bat : ils s'ouvrent en 3D.
+
+VUE 3D
+  Glisser gauche    tourner                 Glisser droit    déplacer
+  Molette           zoomer vers le curseur  Clic molette     coordonnées GPS du point
+  V                 végétation              B                bâtiments
+  O                 carte OpenStreetMap : au sol / partout / masquée
+  C                 couleurs : classes / altitude / relief gris
+  Flèches           direction et hauteur du soleil (maintenir pour tourner)
+  + et -            exagération du relief
+  T                 surface / points        F                triangles apparents
+  R                 recentrer               Ctrl+P           imprimer (A4)
+  H                 aide à l'écran          Échap            quitter
+  La position GPS sous le curseur est dans le titre de la fenêtre.
+
+  Pour faire ressortir un ancien chemin ou une terrasse : V, puis O jusqu'à masquer
+  la carte, puis C jusqu'au relief gris, et baissez le soleil avec la flèche du bas.
+
+COULEURS
+  Sol beige, végétation verte (trois nuances), bâtiments bruns, eau bleue, ponts gris.
+  Beige grisé : aucun point laser à cet endroit (sous un bâtiment masqué, sur un plan
+  d'eau). La surface y est estimée d'après les bords ; ce n'est pas une mesure.
+
+OPTIONS (en ligne de commande)
+  lancer.bat dalle.laz --points 8000000    plus fin (défaut : 4 millions de mailles
+                                           par dalle, soit 50 cm)
+  lancer.bat dalle.laz --points 1000000    plus léger, pour un petit PC
+  lancer.bat dalle.laz --arete-max 20      ne pas combler les trous de plus de 20 m
+  lancer.bat dalle.laz --sans-cuda         calcul sur le processeur
+
+PRÉCISION
+  Au sol, chaque maille prend la moyenne de ses points laser, ce qui réduit le bruit.
+  Les sommets sont déplacés d'un quart de maille au plus (12 cm à 50 cm de maille).
+  L'IGN annonce une précision de 50 cm en plan et 10 cm en altitude au pire.
+  Les points « non classés » et les artefacts de l'IGN ne sont pas affichés.
+
+EN CAS DE PROBLÈME
+  diagnostic.bat affiche les versions et la raison exacte si CUDA n'est pas utilisé.
+  Les réglages et les tuiles de carte sont dans le dossier .lidarsurf de votre
+  dossier utilisateur ; on peut l'effacer sans risque.
+
+LidarSurf.exe POUR UN AUTRE PC
+  construire_exe.bat fabrique dist\LidarSurf.exe : la carte et la vue 3D dans un seul
+  fichier, sans rien installer. Il calcule sur le processeur (CUDA n'y est pas).
+
+DONNÉES
+  LiDAR HD : IGN. Carte : contributeurs d'OpenStreetMap (openstreetmap.org/copyright).
+  Lieux : Géoplateforme IGN. Catalogue des dalles : Maison de la Télédétection.
+  Les serveurs d'OpenStreetMap sont offerts par des bénévoles : LidarSurf ne demande
+  que les morceaux de carte affichés et les garde en mémoire sur votre disque.
