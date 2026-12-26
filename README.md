@@ -55,7 +55,7 @@ Les options et le dépannage sont dans [LISEZMOI.txt](LISEZMOI.txt).
 
 ## Bon à savoir
 
-- Une dalle couvre 1 km² et pèse souvent de 100 à 600 Mo.
+- Une dalle couvre 1 km² et peut peser plusieurs centaines de Mo : sa taille est indiquée avant le téléchargement.
 - La surface a un sommet tous les 50 cm par défaut. Au sol, c'est la moyenne des points laser de la maille, ce qui réduit le bruit.
 - En **beige grisé**, il n'y a aucun point laser (sous un bâtiment masqué, sur un plan d'eau) : la surface y est estimée d'après les bords, ce n'est pas une mesure.
 - Si CUDA n'est pas utilisé, `diagnostic.bat` affiche la raison exacte. Tout fonctionne aussi sans.
